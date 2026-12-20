@@ -942,10 +942,12 @@ final.addEventListener('click',()=>{if(!cine||!cine.listo)return;const tipo=cine
 const CLAVE='mojones_zamora_v4',TEXTO_C1=st.innerHTML;let borrando=false;
 const hayGuardado=()=>{try{return !!localStorage.getItem(CLAVE);}catch(e){return false;}};
 function selGen(){return "<p class='selg' style='margin:12px 0 2px'>"+(G?"Jugás como:":"<b>Para empezar, elegí tu personaje:</b>")+"</p><p style='margin:4px 0 10px'><button class='g"+(G==='m'?" on":"")+"' data-g='m'>Muchacho</button><button class='g"+(G==='f'?" on":"")+"' data-g='f'>Muchacha</button></p>";}
-function pie(){return selGen()+(hayGuardado()?"<p style='font-size:14px;opacity:.85'>Progreso guardado automáticamente · <button id='nuevo' style='font:inherit;font-size:14px;padding:3px 10px;cursor:pointer'>Empezar de nuevo</button></p>":"");}
+function pie(){return selGen()+(hayGuardado()?"<p style='font-size:14px;opacity:.85'>Progreso guardado automáticamente · <button id='nuevo' style='font:inherit;font-size:14px;padding:3px 10px;cursor:pointer'>Empezar de nuevo</button></p>":"")+LICENCIA;}
+const LICENCIA="<p style='font-size:13px;opacity:.8;margin:14px 0 0'>© 2026 Alfredo Montero Fonseca · Contenido propio con licencia <a style='color:#e8c070' target='_blank' rel='license noopener' href='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es'>CC BY-NC-SA 4.0</a> · <a style='color:#e8c070' target='_blank' rel='noopener' href='https://historiadesanisidrodeheredia.com/sobre-el-proyecto/#licencia'>Cómo citar</a></p>";
 function actualizarPausa(){st.innerHTML=(c3>=10&&c3<20?TEXTO_C3F:c3>=1?TEXTO_C3:c2>=1?TEXTO_C2:TEXTO_C1)+pie();}
 st.addEventListener('click',e=>{const gb=e.target.closest&&e.target.closest('button.g');
  if(gb){e.stopImmediatePropagation();G=gb.dataset.g;try{localStorage.setItem('toyopan_genero',G);}catch(_){}actualizarPausa();pinta();ac();bloquear();return;}
+ if(e.target.closest&&e.target.closest('a')){e.stopImmediatePropagation();return;}
  if(e.target.id==='nuevo'){e.stopImmediatePropagation();
  if(confirm('¿Borrar el progreso guardado y empezar de nuevo?')){borrando=true;try{localStorage.removeItem(CLAVE);}catch(_){}location.reload();}}},true);
 function guardar(){if(borrando||cine)return;try{
